@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>River Valley Workshop &mdash; Custom 3D Printing &amp; NFC/QR Solutions</title>
+  <meta name="description" content="Custom 3D printing, branded displays, and NFC/QR business solutions crafted in Newburgh &amp; Evansville, Indiana. Epoxy resin finishing available." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Arvo:wght@400;700&family=DM+Sans:wght@400;500;600;700&family=Rokkitt:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #1B2E3C;
+      --navy-deep: #13212B;
+      --green: #3A5F43;
+      --gold: #C98E32;
+      --gold-light: #DFAA4E;
+      --copper: #9E4A2B;
+      --cream: #F0E8D5;
+      --cream-soft: #F7F2E6;
+      --blue: #5A8BA6;
+      --ink: #1B2E3C;
+      --muted: #4A5B66;
+      --border: rgba(27, 46, 60, 0.16);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      color: #1B2E3C;
+      background-color: #F0E8D5;
+      line-height: 1.6;
+    }
+    h1, h2, h3, .brand-name, .emblem-banner, .emblem-word {
+      font-family: "Rokkitt", "Arvo", Georgia, serif;
+      line-height: 1.15;
+      margin: 0;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { width: 92%; max-width: 1140px; margin: 0 auto; }
+
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background-color: #1B2E3C;
+      border-bottom: 2px solid #C98E32;
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; min-height: 74px; gap: 1rem; }
+    .brand-lockup { display: flex; align-items: center; gap: 0.7rem; color: #F0E8D5; }
+    .brand-text { display: flex; flex-direction: column; }
+    .brand-name { font-size: 1.35rem; font-weight: 800; letter-spacing: 0.03em; color: #F0E8D5; }
+    .brand-sub { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: #DFAA4E; }
+    .site-nav { display: flex; align-items: center; gap: 1.4rem; }
+    .site-nav a { color: #F0E8D5; font-size: 0.95rem; font-weight: 600; }
+    .site-nav a:hover { color: #DFAA4E; }
+    .site-nav .nav-cta {
+      background-color: #C98E32; color: #13212B; padding: 0.55rem 1.05rem;
+      border-radius: 4px; font-weight: 700; border: 1px solid #DFAA4E;
+    }
+    .site-nav .nav-cta:hover { background-color: #DFAA4E; color: #13212B; }
+    .nav-toggle { display: none; background: none; border: 1px solid rgba(240, 232, 213, 0.35); border-radius: 4px; padding: 0.45rem; cursor: pointer; }
+    .nav-toggle span { display: block; width: 22px; height: 2px; background: #F0E8D5; margin: 4px 0; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      background-color: #1B2E3C;
+      background-image: linear-gradient(155deg, #1B2E3C 0%, #223847 65%, #172733 100%);
+      color: #F0E8D5; padding: 4.2rem 0 4.5rem; overflow: hidden;
+      border-bottom: 4px solid #9E4A2B;
+    }
+    .hero-grid-bg {
+      position: absolute; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(201, 142, 50, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201, 142, 50, 0.08) 1px, transparent 1px);
+      background-size: 42px 42px;
+    }
+    .hero-inner { position: relative; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 3rem; align-items: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: #DFAA4E; margin-bottom: 1rem;
+    }
+    .eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: #9E4A2B; border: 1px solid #C98E32; }
+    .hero h1 { font-size: 3.3rem; font-weight: 800; color: #F0E8D5; letter-spacing: 0.01em; margin-bottom: 1.1rem; }
+    .hero-pitch { font-size: 1.08rem; color: rgba(240, 232, 213, 0.92); max-width: 56ch; margin: 0 0 1.8rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-bottom: 1.6rem; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 0.65rem; font-size: 0.88rem; color: #8EB6CE; font-weight: 600; }
+    .hero-meta .sep { color: #C98E32; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.8rem 1.45rem; border-radius: 4px; font-weight: 700; font-size: 0.96rem;
+      cursor: pointer; border: 2px solid transparent;
+    }
+    .btn-brass { background-color: #C98E32; color: #13212B; border-color: #DFAA4E; }
+    .btn-brass:hover { background-color: #DFAA4E; }
+    .btn-outline-cream { background: transparent; color: #F0E8D5; border-color: #F0E8D5; }
+    .btn-outline-cream:hover { background: rgba(240, 232, 213, 0.14); }
+    .btn-outline-navy { background: transparent; color: #1B2E3C; border-color: #1B2E3C; }
+    .btn-outline-navy:hover { background: rgba(27, 46, 60, 0.08); }
+    .btn-navy-lg { background-color: #1B2E3C; color: #F0E8D5; border-color: #1B2E3C; padding: 0.95rem 1.7rem; white-space: nowrap; }
+    .btn-navy-lg:hover { background-color: #3A5F43; border-color: #3A5F43; }
+
+    /* Hero Visual Card */
+    .hero-emblem-wrap { display: flex; justify-content: center; }
+    .emblem-card {
+      position: relative; width: 100%; max-width: 390px; background-color: #13212B;
+      border: 3px solid #C98E32; border-radius: 10px; padding: 0.95rem 0.95rem 1.15rem;
+      text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.36);
+    }
+    .emblem-corner { position: absolute; width: 12px; height: 12px; border: 2px solid #9E4A2B; z-index: 2; }
+    .emblem-corner.tl { top: 8px; left: 8px; border-right: none; border-bottom: none; }
+    .emblem-corner.tr { top: 8px; right: 8px; border-left: none; border-bottom: none; }
+    .emblem-corner.bl { bottom: 8px; left: 8px; border-right: none; border-top: none; }
+    .emblem-corner.br { bottom: 8px; right: 8px; border-left: none; border-top: none; }
+    .emblem-banner {
+      background-color: #3A5F43; color: #F0E8D5; border: 2px solid #C98E32;
+      border-radius: 4px; padding: 0.3rem 0.65rem; font-size: 1.45rem; font-weight: 800;
+      letter-spacing: 0.08em; margin-bottom: 0.65rem;
+    }
+    .hero-photo-frame {
+      position: relative; border: 2px solid #9E4A2B; border-radius: 6px;
+      overflow: hidden; background-color: #1B2E3C; height: 245px; margin-bottom: 0.7rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-photo-badge {
+      position: absolute; bottom: 8px; left: 8px;
+      background-color: #13212B; color: #DFAA4E;
+      font-size: 0.7rem; font-weight: 800; letter-spacing: 0.08em;
+      padding: 0.22rem 0.55rem; border-radius: 3px; border: 1px solid #C98E32;
+    }
+    .emblem-word { color: #F0E8D5; font-size: 1.75rem; font-weight: 800; letter-spacing: 0.08em; }
+    .emblem-tag {
+      display: inline-block; background-color: #C98E32; color: #13212B; font-weight: 800;
+      font-size: 0.8rem; letter-spacing: 0.1em; padding: 0.2rem 0.85rem; border-radius: 3px; margin: 0.2rem 0 0.5rem;
+    }
+    .emblem-note { font-size: 0.72rem; color: rgba(240,232,213,0.85); line-height: 1.45; border-top: 1px solid rgba(201,142,50,0.35); padding-top: 0.45rem; }
+
+    /* Pillars Strip */
+    .pillars { background-color: #3A5F43; color: #F0E8D5; border-bottom: 2px solid #C98E32; padding: 1.65rem 0; }
+    .pillars-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+    .pillar-item { display: flex; gap: 0.8rem; align-items: flex-start; }
+    .pillar-num { font-family: "Arvo", Georgia, serif; color: #DFAA4E; font-weight: 700; font-size: 1.05rem; padding-top: 0.15rem; }
+    .pillar-item h3 { font-size: 1.15rem; color: #F0E8D5; margin-bottom: 0.2rem; }
+    .pillar-item p { margin: 0; font-size: 0.88rem; color: rgba(240,232,213,0.88); }
+
+    /* Sections */
+    .section { padding: 4.2rem 0; }
+    .section-cream { background-color: #F0E8D5; color: #1B2E3C; }
+    .section-navy { background-color: #1B2E3C; color: #F0E8D5; }
+    .section-head { max-width: 720px; margin-bottom: 2.2rem; }
+    .section-kicker { display: inline-block; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #9E4A2B; margin-bottom: 0.45rem; }
+    .section-kicker.brass { color: #DFAA4E; }
+    .section-kicker.dark { color: #13212B; }
+    .section-head h2 { font-size: 2.5rem; margin-bottom: 0.65rem; }
+    .section-lead { margin: 0; font-size: 1.02rem; color: #4A5B66; }
+    .section-head.light .section-lead { color: rgba(240,232,213,0.88); }
+
+    /* Services Grid */
+    .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+    .service-card {
+      position: relative; background-color: #F7F2E6; border: 1.5px solid rgba(27,46,60,0.16);
+      border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;
+      box-shadow: 0 8px 20px rgba(27,46,60,0.06);
+    }
+    .service-accent { position: absolute; top: 0; left: 0; right: 0; height: 5px; z-index: 2; }
+    .service-accent.navy { background-color: #1B2E3C; }
+    .service-accent.green { background-color: #3A5F43; }
+    .service-accent.copper { background-color: #9E4A2B; }
+    .service-accent.gold { background-color: #C98E32; }
+    .service-thumb {
+      height: 215px; overflow: hidden; background-color: #1B2E3C;
+      border-bottom: 2px solid #C98E32; display: flex; align-items: center; justify-content: center;
+    }
+    .service-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .service-body { padding: 1.45rem 1.6rem 1.55rem; }
+    .service-card h3 { font-size: 1.48rem; margin-bottom: 0.45rem; color: #1B2E3C; }
+    .service-card p { margin: 0 0 0.85rem; color: #4A5B66; font-size: 0.95rem; }
+    .service-list { margin: 0; padding-left: 1.15rem; font-size: 0.91rem; color: #1B2E3C; }
+    .service-list li { margin-bottom: 0.3rem; }
+
+    /* Filter Bar */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.8rem; }
+    .filter-btn {
+      background-color: rgba(240,232,213,0.1); color: #F0E8D5;
+      border: 1.5px solid rgba(201,142,50,0.5); border-radius: 4px;
+      padding: 0.45rem 0.95rem; font-family: inherit; font-size: 0.86rem; font-weight: 700;
+      cursor: pointer;
+    }
+    .filter-btn:hover { border-color: #DFAA4E; color: #DFAA4E; }
+    .filter-btn.active { background-color: #C98E32; color: #13212B; border-color: #DFAA4E; }
+
+    /* Gallery Grid */
+    .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.15rem; }
+    .gallery-card {
+      margin: 0; background-color: #13212B; border: 1.5px solid rgba(201,142,50,0.4);
+      border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;
+      cursor: pointer;
+    }
+    .gallery-card:hover { border-color: #DFAA4E; }
+    .gallery-card.hidden { display: none; }
+    .gallery-plate {
+      position: relative; height: 185px; overflow: hidden;
+      background-color: #0e1921; border-bottom: 2px solid #C98E32;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .gallery-plate img { width: 100%; height: 100%; object-fit: cover; }
+    .img-fallback {
+      display: none; padding: 0.85rem; text-align: center; font-size: 0.78rem;
+      color: #F0E8D5; line-height: 1.4;
+    }
+    .img-fallback a { color: #DFAA4E; text-decoration: underline; }
+    .plate-badge {
+      position: absolute; top: 9px; left: 9px; background-color: #13212B; color: #DFAA4E;
+      font-size: 0.65rem; font-weight: 800; letter-spacing: 0.08em; padding: 0.2rem 0.5rem;
+      border-radius: 3px; border: 1px solid rgba(201,142,50,0.7); text-transform: uppercase;
+    }
+    .gallery-card figcaption { padding: 0.9rem 1rem 1rem; flex: 1; }
+    .gallery-card h3 { font-size: 1.12rem; color: #F0E8D5; margin-bottom: 0.25rem; }
+    .gallery-card p { margin: 0; font-size: 0.84rem; color: rgba(240,232,213,0.82); line-height: 1.45; }
+    .gallery-note {
+      margin-top: 1.6rem; padding: 0.85rem 1.1rem; border-left: 3px solid #C98E32;
+      background-color: rgba(240,232,213,0.08); font-size: 0.87rem; color: rgba(240,232,213,0.88);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 100;
+      background-color: rgba(11, 19, 26, 0.94);
+      display: none; align-items: center; justify-content: center; padding: 1.5rem;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      position: relative; max-width: 900px; width: 100%; background-color: #13212B;
+      border: 2px solid #C98E32; border-radius: 8px; overflow: hidden;
+    }
+    .lightbox-img-wrap { background-color: #0d161d; display: flex; align-items: center; justify-content: center; max-height: 70vh; overflow: hidden; }
+    .lightbox-img-wrap img { max-height: 70vh; width: auto; max-width: 100%; object-fit: contain; }
+    .lightbox-caption { padding: 1rem 1.25rem; color: #F0E8D5; }
+    .lightbox-caption h3 { font-size: 1.35rem; color: #DFAA4E; margin-bottom: 0.2rem; }
+    .lightbox-caption p { margin: 0; font-size: 0.92rem; color: rgba(240,232,213,0.86); }
+    .lightbox-close {
+      position: absolute; top: 10px; right: 10px; width: 34px; height: 34px;
+      border-radius: 50%; border: 1.5px solid #C98E32; background-color: #13212B;
+      color: #F0E8D5; font-size: 1.25rem; line-height: 1; cursor: pointer;
+    }
+
+    /* Etsy Banner */
+    .etsy-banner {
+      background-color: #C98E32;
+      background-image: linear-gradient(90deg, #C98E32 0%, #dfa646 100%);
+      color: #13212B; padding: 3rem 0;
+      border-top: 3px solid #9E4A2B; border-bottom: 3px solid #9E4A2B;
+    }
+    .etsy-inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+    .etsy-inner h2 { font-size: 2.2rem; margin-bottom: 0.35rem; color: #13212B; }
+    .etsy-inner p { margin: 0; max-width: 56ch; font-weight: 500; }
+
+    /* Quote Form */
+    .quote-layout { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 2.5rem; align-items: start; }
+    .quote-intro h2 { font-size: 2.35rem; margin-bottom: 0.65rem; color: #1B2E3C; }
+    .quote-intro > p { color: #4A5B66; margin: 0 0 1.5rem; }
+    .contact-card { background-color: #1B2E3C; color: #F0E8D5; border: 2px solid #C98E32; border-radius: 6px; padding: 1.35rem 1.4rem; }
+    .contact-row { display: flex; flex-direction: column; padding: 0.55rem 0; border-bottom: 1px solid rgba(240,232,213,0.14); }
+    .contact-row:last-child { border-bottom: none; }
+    .c-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: #DFAA4E; font-weight: 700; }
+    .contact-row a:hover { color: #DFAA4E; }
+    .quote-form { background-color: #F7F2E6; border: 2px solid #1B2E3C; border-radius: 6px; padding: 1.85rem; }
+    .form-row { margin-bottom: 1.1rem; }
+    .form-row.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .quote-form label { display: flex; flex-direction: column; gap: 0.35rem; }
+    .quote-form label span { font-size: 0.88rem; font-weight: 700; color: #1B2E3C; }
+    .quote-form input, .quote-form select, .quote-form textarea {
+      font-family: inherit; font-size: 0.96rem; color: #1B2E3C; background: #fffdf8;
+      border: 1.5px solid rgba(27,46,60,0.28); border-radius: 4px; padding: 0.68rem 0.8rem; outline: none;
+    }
+    .quote-form input:focus, .quote-form select:focus, .quote-form textarea:focus {
+      border-color: #3A5F43;
+    }
+    .form-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 0.4rem; }
+    .form-status { margin: 0.9rem 0 0; font-size: 0.9rem; font-weight: 600; color: #3A5F43; }
+
+    /* Footer */
+    .site-footer { background-color: #13212B; color: #F0E8D5; border-top: 3px solid #C98E32; padding-top: 2.8rem; }
+    .footer-inner { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr; gap: 2rem; padding-bottom: 2.2rem; }
+    .footer-name { font-family: "Rokkitt", "Arvo", Georgia, serif; font-size: 1.55rem; font-weight: 800; color: #DFAA4E; margin-bottom: 0.4rem; }
+    .footer-brand p { margin: 0 0 0.35rem; color: rgba(240,232,213,0.84); font-size: 0.92rem; }
+    .footer-loc { color: #8EB6CE; font-weight: 600; }
+    .footer-links { display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.92rem; color: rgba(240,232,213,0.86); }
+    .footer-links h4 { margin: 0 0 0.35rem; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.1em; color: #DFAA4E; }
+    .footer-links a:hover { color: #DFAA4E; }
+    .footer-bottom { border-top: 1px solid rgba(240,232,213,0.12); padding: 1rem 0; font-size: 0.82rem; color: rgba(240,232,213,0.65); }
+
+    @media (max-width: 1020px) {
+      .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 900px) {
+      .hero h1 { font-size: 2.6rem; }
+      .hero-inner, .quote-layout, .footer-inner { grid-template-columns: 1fr; }
+      .pillars-grid, .services-grid, .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .etsy-inner { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 640px) {
+      .nav-toggle { display: block; }
+      .site-nav {
+        display: none; position: absolute; top: 74px; left: 0; right: 0;
+        background-color: #13212B; flex-direction: column; align-items: flex-start;
+        padding: 1rem 4%; border-bottom: 2px solid #C98E32;
+      }
+      .site-nav.open { display: flex; }
+      .pillars-grid, .services-grid, .gallery-grid, .form-row.two-col { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#home" class="brand-lockup" aria-label="River Valley Workshop Home">
+        <span class="brand-gear" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="34" height="34" fill="none">
+            <circle cx="20" cy="20" r="14" stroke="#C98E32" stroke-width="2.2" stroke-dasharray="4 2.5"/>
+            <circle cx="20" cy="20" r="9.5" fill="#3A5F43" stroke="#F0E8D5" stroke-width="1.5"/>
+            <path d="M13 24 L20 12 L27 24" stroke="#F0E8D5" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M15 24 Q20 20 25 24" stroke="#5A8BA6" stroke-width="2" fill="none"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">River Valley Workshop</span>
+          <span class="brand-sub">3D Printing &bull; Evansville, IN</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" onclick="toggleNav()">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="https://3rivervalleyworkshop.etsy.com" target="_blank" rel="noopener noreferrer">Etsy Shop</a>
+        <a href="#quote" class="nav-cta">Get a Quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="dot"></span>Newburgh &amp; Evansville, Indiana</div>
+          <h1>Precision 3D Printing &amp; Smart Business Displays</h1>
+          <p class="hero-pitch">
+            River Valley Workshop delivers custom multi-color 3D printing, B2B wholesale branded displays, and programmed NFC/QR tap solutions &mdash; with optional epoxy resin finishing touches for a polished, durable sheen.
+          </p>
+          <div class="hero-actions">
+            <a href="#quote" class="btn btn-brass">Request a Custom Quote</a>
+            <a href="https://3rivervalleyworkshop.etsy.com" target="_blank" rel="noopener noreferrer" class="btn btn-outline-cream">Shop on Etsy</a>
+          </div>
+          <div class="hero-meta">
+            <span>Multi-Color PLA &bull; PETG &bull; ABS</span>
+            <span class="sep">&bull;</span>
+            <span>NTAG215 NFC &amp; QR Ready</span>
+            <span class="sep">&bull;</span>
+            <span>Local &amp; Shipped</span>
+          </div>
+        </div>
+
+        <div class="hero-emblem-wrap">
+          <div class="emblem-card">
+            <div class="emblem-corner tl"></div>
+            <div class="emblem-corner tr"></div>
+            <div class="emblem-corner bl"></div>
+            <div class="emblem-corner br"></div>
+            <div class="emblem-banner">RIVER VALLEY</div>
+            <div class="hero-photo-frame">
+              <img
+                src="https://static.wixstatic.com/media/38a4c9_971b0d2afc5c464b9bdf0a141818c3b1~mv2.jpg"
+                alt="Custom 3D-printed NFC and QR social and payment icon tap stand crafted by River Valley Workshop"
+                onerror="handleImgError(this)"
+              />
+              <div class="img-fallback">Social &amp; Payment NFC Stand<br/><a href="https://static.wixstatic.com/media/38a4c9_971b0d2afc5c464b9bdf0a141818c3b1~mv2.jpg" target="_blank" rel="noopener noreferrer">Open image directly</a></div>
+              <span class="hero-photo-badge">FEATURED PRINT</span>
+            </div>
+            <div class="emblem-footer">
+              <div class="emblem-word">WORKSHOP</div>
+              <div class="emblem-tag">3D PRINTING</div>
+              <div class="emblem-note">Email: rivervalleywoodandresin@gmail.com<br/>Etsy: 3rivervalleyworkshop.etsy.com</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pillars">
+      <div class="container pillars-grid">
+        <div class="pillar-item"><span class="pillar-num">01</span><div><h3>Custom 3D Printing</h3><p>Multi-color filament runs for parts, holders, and custom runs.</p></div></div>
+        <div class="pillar-item"><span class="pillar-num">02</span><div><h3>NFC &amp; QR Tech</h3><p>Tap-to-review stands, social hubs, and digital cards.</p></div></div>
+        <div class="pillar-item"><span class="pillar-num">03</span><div><h3>B2B Wholesale</h3><p>Branded signage, displays, and repeatable batches.</p></div></div>
+        <div class="pillar-item"><span class="pillar-num">04</span><div><h3>Resin Finish Touch</h3><p>Optional epoxy gloss finish on select trays &amp; accents.</p></div></div>
+      </div>
+    </section>
+
+    <section id="services" class="section section-cream">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Crafted in the Tri-State</span>
+          <h2>Workshop Services</h2>
+          <p class="section-lead">
+            Every piece is CAD-modeled and 3D printed in-house for durability, crisp logos, and bold multi-color detail. Epoxy resin is offered strictly as an optional protective finishing touch on select displays and trays.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-accent navy"></div>
+            <div class="service-thumb">
+              <img src="https://static.wixstatic.com/media/38a4c9_6ef728b23af94dd3acaf4d0b42a7ef6d~mv2.jpg" alt="3D printing production station at River Valley Workshop" onerror="handleImgError(this)" />
+              <div class="img-fallback">Custom 3D Printing<br/><a href="https://static.wixstatic.com/media/38a4c9_6ef728b23af94dd3acaf4d0b42a7ef6d~mv2.jpg" target="_blank" rel="noopener noreferrer">Open image directly</a></div>
+            </div>
+            <div class="service-body">
+              <h3>Custom 3D Printing</h3>
+              <p>Small-batch production, prototypes, replacement brackets, and precision multi-color parts in PLA, PETG, and ABS.</p>
+              <ul class="service-list">
+                <li>Multi-color filament printing</li>
+                <li>Custom CAD design &amp; sizing adjustments</li>
+                <li>Optional epoxy resin gloss coat</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-accent green"></div>
+            <div class="service-thumb">
+              <img src="https://static.wixstatic.com/media/38a4c9_bc21045629554d7a94aa5b9dea9c349b~mv2.jpg" alt="Custom NFC and QR countertop review and social icon display badges" onerror="handleImgError(this)" />
+              <div class="img-fallback">NFC / QR Tap Stands<br/><a href="https://static.wixstatic.com/media/38a4c9_bc21045629554d7a94aa5b9dea9c349b~mv2.jpg" target="_blank" rel="noopener noreferrer">Open image directly</a></div>
+            </div>
+            <div class="service-body">
+              <h3>NFC / QR Tap Stands &amp; Cards</h3>
+              <p>Countertop tap stands and durable NFC business cards programmed for reviews, menus, payment apps, and social links.</p>
+              <ul class="service-list">
+                <li>NTAG215 NFC chips + crisp QR inlays</li>
+                <li>Multi-bay payment &amp; social icon stands</li>
+                <li>Custom logo integration &amp; brand colors</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-accent copper"></div>
+            <div class="service-thumb">
+              <img src="https://static.wixstatic.com/media/38a4c9_3ef285356b7e477ab86eda58c4518582~mv2.jpg" alt="Illuminated round LED logo sign and branded display" onerror="handleImgError(this)" />
+              <div class="img-fallback">B2B Branded Displays<br/><a href="https://static.wixstatic.com/media/38a4c9_3ef285356b7e477ab86eda58c4518582~mv2.jpg" target="_blank" rel="noopener noreferrer">Open image directly</a></div>
+            </div>
+            <div class="service-body">
+              <h3>B2B Wholesale &amp; Branded Displays</h3>
+              <p>Trade-ready display hardware built for retail counters, expos, greenhouses, and service desks across Evansville, Newburgh, and beyond.</p>
+              <ul class="service-list">
+                <li>Branded logo plaques &amp; LED lightboxes</li>
+                <li>Planters, moss poles &amp; drip trays</li>
+                <li>Bulk event giveaways &amp; vendor signage</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-accent gold"></div>
+            <div class="service-thumb">
+              <img src="https://static.wixstatic.com/media/38a4c9_7b28ab7d614741b1ac902d0c33b6c7f5~mv2.jpg" alt="3D-printed decorative owl sculpture" onerror="handleImgError(this)" />
+              <div class="img-fallback">Custom Gifts &amp; Models<br/><a href="https://static.wixstatic.com/media/38a4c9_7b28ab7d614741b1ac902d0c33b6c7f5~mv2.jpg" target="_blank" rel="noopener noreferrer">Open image directly</a></div>
+            </div>
+            <div class="service-body">
+              <h3>Custom Gifts &amp; Models</h3>
+              <p>Standout keepsakes and conversation-piece desk accessories tailored to hobbies, milestones, and client appreciation gifts.</p>
+              <ul class="service-list">
+                <li>Cigar-band display boxes &amp; cases</li>
+                <li>Custom business card &amp; name displays</li>
+                <li>Personalized organizers &amp; sculpted decor</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="section section-navy">
+      <div class="container">
+        <div class="section-head light">
+          <span class="section-kicker brass">Live Workshop Photography</span>
+          <h2>Project Gallery (16 Selected Prints)</h2>
+          <p class="section-lead">
+            A curated lineup of clean, brand-safe 3D prints from our workshop &mdash; spanning NFC/QR tap displays, display boxes, signage, planters, and custom gifts. Click any photo to inspect it up close.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter gallery by category">
+          <button type="button" class="filter-btn active" data-filter="all" onclick="filterGallery('all', this)">All (16)</button>
+          <button type="button" class="filter-btn" data-filter="nfc" onclick="filterGallery('nfc', this)">NFC &amp; QR (3)</button>
+          <button type="button" class="filter-btn" data-filter="boxes" onclick="filterGallery('boxes', this)">Display Boxes (4)</button>
+          <button type="button" class="filter-btn" data-filter="b2b" onclick="filterGallery('b2b', this)">B2B &amp; Signs (4)</button>
+          <button type="button" class="filter-btn" data-filter="planters" onclick="filterGallery('planters', this)">Planters &amp; Home (3)</button>
+          <button type="button" class="filter-btn" data-filter="prints" onclick="filterGallery('prints', this)">Custom Prints (2)</button>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <!-- NFC & QR (3) -->
+          <figure class="gallery-card" data-cat="nfc" onclick="openLightbox(this)">
+            <div class="gallery-plate">
+              <span class="plate-badge">NFC / QR</span>
+              <img src="https://static.wixstatic.com/media/38a4c9_971b0d2afc5c464b9bdf0a141818c3b1~mv2.jpg" alt="Custom 3D-printed payment and social icon NFC tap stand" onerror="handleImgError(this)" />
+              <div class="img-fallback">Social &amp; Payment NFC Stand<br/><a href="https://static.wixstatic.com/media/38a4c9_971b0d2afc5c464b9bdf0a141818c3b1~mv2.jpg" target="_blank" rel="noopener noreferrer">Open image</a></div>
+            </div>
+            <figcaption>
+              <h3>Social &amp; Payment NFC Stand</h3>
+              <p>Multi-icon countertop stand for Etsy, TripAdvisor, and tap payment links.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-cat="nfc" onclick="openLightbox(this)">
+            <div class="gallery-plate">
+              <span class="plate-badge">NFC / QR</span>
+              <img src="https://static.wixstatic.com/media/38a4c9_bc21045629554d7a94aa5b9dea9c349b~mv2.jpg" alt="3D-printed TripAdvisor and Etsy social badge countertop display" onerror="handleImgError(this)" />
+              <div class="img-fallback">Review &amp; Social Badge Display<br/><a href="https://static.wixstatic.com/media/38a4c9_bc21045629554d7a94aa5b9dea9c349b~mv2.jpg" target="_blank" rel="noopener noreferrer">Open image</a></div>
+            </div>
+            <figcaption>
+              <h3>Review &amp; Social Badge Display</h3>
+              <p>Branded tabletop review badges built for customer-facing counters.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-cat="nfc" onclick="openLightbox(this)">
+            <div class="gallery-plate">
+              <span class="plate-badge">NFC / QR</span>
+              <img src="https://static.wixstatic.com/media/38a4c9_374acd50e94745d2b4a758242ea951f9~mv2.jpg" alt="3D-printed custom badges, tokens, and coaster prototypes" onerror="handleImgError(this)" />
+              <div class="img-fallback">Custom Badges &amp; Tap Tokens<br/><a href="https://static.wixstatic.com/media/38a4c9_374acd50e94745d2b4a758242ea951f9~mv2.jpg" target="_blank" rel="noopener noreferrer">Open image</a></div>
+            </div>
+            <figcaption>
+              <h3>Custom Badges &amp; Tap Tokens</h3>
+              <p>Batch-printed branded badges, coaster discs, and social icon tokens.</p>
+            </figcaption>
+          </figure>
+
+          <!-- Display Boxes (4) -->
+          <figure class="gallery-card" data-cat="boxes" onclick="openLightbox(this)">
+            <div class="gallery-plate">
+              <span class="plate-badge">DISPLAY BOX</span>
+              <img src="https://static.wixstatic.com/media/38a4c9_aa5e7b8d555644aaabfbb68bff74bfa6~mv2.jpg" alt="Panoramic lineup of custom 3D-printed display cases and frames" onerror="handleImgError(this)" />
+              <div class="img-fallback">Display Box Finish Lineup<br/><a href="https://static.wixstatic.com/media/38a4c9_aa5e7b8d555644aaabfbb68bff74bfa6~mv2.jpg" target="_blank" rel="noopener noreferrer">Open image</a></div>
+            </div>
+            <figcaption>
+              <h3>Display Box Finish Lineup</h3>
+              <p>Side-by-side multi-tone 3D-printed display cases and collector frames.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-cat="boxes" onclick="openLightbox(this)">
+            <div class="gallery-plate">
+              <span class="plate-badge">DISPLAY BOX</span>
+              <img src="https://static.wixstatic.com/media/38a4c9_75fda068ae7e4d6d940643b6cf29aea8~mv2.jpg" alt="Close-up of a custom 3D-printed filing and display tray frame" onerror="handleImgError(this)" />
+              <div class="img-fallback">Structured Collector Tray<br/><a href="https://static.wixstatic.com/media/38a4c9_75fda068ae7e4d6d940643b6cf29aea8~mv2.jpg" target="_blank" rel="noopener noreferrer">Open image</a></div>
+            </div>
+            <figcaption>
+              <h3>Structured Collector Tray</h3>
+              <p>Precision-ribbed 3D-printed tray and molded case frame construction.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-cat="boxes" onclick="openLightbox(this)">
+            <div class="gallery-plate">
+              <span class="plate-badge">DISPLAY BOX</span>
+              <img src="https://static.wixstatic.com/media/38a4c9_e2cc468c67764a2391677f7fade8cabc~mv2.jpg" alt="Compartmentalized 3D-printed organizer and storage box" onerror="handleImgError(this)" />
+              <div class="img-fallback">Multi-Compartment Box<br/><a href="https://static.wixstatic.com/media/38a4c9_e2cc468c67764a2391677f7fade8cabc~mv2.jpg" target="_blank" rel="noopener noreferrer">Open image</a></div>
+            </div>
+            <figcaption>
+              <h3>Multi-Compartment Box</h3>
+              <p>Custom divided storage case sized for keepsakes, tools, or retail kits.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-cat="boxes" onclick="openLightbox(this)">
+            <div class="gallery-plate">
+              <span class="plate-badge">DISPLAY BOX</span>
+              <img src="https://static.wixstatic.com/media/38a4c9_92c0062137954b07a9e9b3c9823bcea6~mv2.jpg" alt="Custom 3D-printed desk organizer and case display" onerror="handleImgError(this)" />
+              <div class="img-fallback">Workshop Desk Organizer<br/><a href="https://static.wixstatic.com/media/38a4c9_92c0062137954b07a9e9b3c9823bcea6~mv2.jpg" target="_blank" rel="noopener noreferrer">Open image</a></div>
+            </div>
+            <figcaption>
+              <h3>Workshop Desk Organizer</h3>
+              <p>Heavy-duty compartmented stand built for clean desktop storage.</p>
+            </figcaption>
+          </figure>
+
+          <!-- B2B & Signs (4) -->
+          <figure class="gallery-card" data-cat="b2b" onclick="openLightbox(this)">
+            <div class="gallery-plate">
+              <span class="plate-badge">B2B &amp; SIGNS</span>
+              <img src="https://static.wixstatic.com/media/38a4c9_3ef285356b7e477ab86eda58c4518582~mv2.jpg" alt="Illuminated round LED logo lightbox sign" onerror="handleImgError(this)" />
+              <div class="img-fallback">LED Logo Lightbox Sign<br/><a href="https://static.wixstatic.com/media/38a4c9_3ef285356b7e477ab86eda58c4518582~mv2.jpg" target="_blank" rel="noopener noreferrer">Open image</a></div>
+            </div>
+            <figcaption>
+              <h3>LED Logo Lightbox Sign</h3>
+              <p>Backlit round emblem display engineered for storefronts and booths.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-cat="b2b" onclick="openLightbox(this)">
+            <div class="gallery-plate">
+              <span class="plate-badge">B2B &amp; SIGNS</span>
+              <img src="https://static.wixstatic.com/media/38a4c9_0eef344e58fe401e8e068165e3ad14d4~mv2.jpg" alt="Custom 3D-printed branded business card and name plate" onerror="handleImgError(this)" />
+              <div class="img-fallback">Branded Name &amp; Business Card<br/><a href="https://static.wixstatic.com/media/38a4c9_0eef344e58fe401e8e068165e3ad14d4~mv2.jpg" target="_blank" rel="noopener noreferrer">Open image</a></div>
+            </div>
+            <figcaption>
+              <h3>Branded Name &amp; Business Card</h3>
+              <p>Raised-letter business card and identification plate printed to spec.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-cat="b2b" onclick="openLightbox(this)">
+            <div class="gallery-plate">
+              <span class="plate-badge">B2B &amp; SIGNS</span>
+              <img src="https://static.wixstatic.com/media/38a4c9_88fe8ea0b298467aa5f248bbc03d4460~mv2.jpg" alt="Custom shop sign and name card plaque" onerror="handleImgError(this)" />
+              <div class="img-fallback">Custom Shop Signage<br/><a href="https://static.wixstatic.com/media/38a4c9_88fe8ea0b298467aa5f248bbc03d4460~mv2.jpg" target="_blank" rel="noopener noreferrer">Open image</a></div>
+            </div>
+            <figcaption>
+              <h3>Custom Shop Signage</h3>
+              <p>Bold multi-color counter plaque and vendor display identification sign.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-cat="b2b" onclick="openLightbox(this)">
+            <div class="gallery-plate">
+              <span class="plate-badge">B2B &amp; SIGNS</span>
+              <img src="https://static.wixstatic.com/media/38a4c9_42bb356b9b8c4d528a7fbf31959ffd39~mv2.jpg" alt="Organized countertop retail product display rack" onerror="handleImgError(this)" />
+              <div class="img-fallback">Countertop Product Display<br/><a href="https://static.wixstatic.com/media/38a4c9_42bb356b9b8c4d528a7fbf31959ffd39~mv2.jpg" target="_blank" rel="noopener noreferrer">Open image</a></div>
+            </div>
+            <figcaption>
+              <h3>Countertop Product Display</h3>
+              <p>Tiered rack and organizer built for neat retail and expo presentation.</p>
+            </figcaption>
+          </figure>
+
+          <!-- Planters & Home (3) -->
+          <figure class="gallery-card" data-cat="planters" onclick="openLightbox(this)">
+            <div class="gallery-plate">
+              <span class="plate-badge">PLANTERS</span>
+              <img src="https://static.wixstatic.com/media/38a4c9_c10dafcada6c45ea8c963ce792e81347~mv2.jpg" alt="3D-printed decorative plant pot and planter" onerror="handleImgError(this)" />
+              <div class="img-fallback">3D-Printed Plant Pot<br/><a href="https://static.wixstatic.com/media/38a4c9_c10dafcada6c45ea8c963ce792e81347~mv2.jpg" target="_blank" rel="noopener noreferrer">Open image</a></div>
+            </div>
+            <figcaption>
+              <h3>3D-Printed Plant Pot</h3>
+              <p>Durable patterned planter crafted for houseplants and nursery displays.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-cat="planters" onclick="openLightbox(this)">
+            <div class="gallery-plate">
+              <span class="plate-badge">PLANTERS</span>
+              <img src="https://static.wixstatic.com/media/38a4c9_205787aa97004cb6af6eb4a37064b7be~mv2.jpg" alt="Hand-held custom 3D-printed mini planter pot" onerror="handleImgError(this)" />
+              <div class="img-fallback">Mini Planter Print<br/><a href="https://static.wixstatic.com/media/38a4c9_205787aa97004cb6af6eb4a37064b7be~mv2.jpg" target="_blank" rel="noopener noreferrer">Open image</a></div>
+            </div>
+            <figcaption>
+              <h3>Mini Planter Print</h3>
+              <p>Compact custom-printed pot scaled for succulents and starter plants.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-cat="planters" onclick="openLightbox(this)">
+            <div class="gallery-plate">
+              <span class="plate-badge">HOME &amp; TRAYS</span>
+              <img src="https://static.wixstatic.com/media/38a4c9_0ce02f332212448882289b1ee7b15b5c~mv2.jpg" alt="Set of custom 3D-printed coasters and catchall trays" onerror="handleImgError(this)" />
+              <div class="img-fallback">Coasters &amp; Catchall Trays<br/><a href="https://static.wixstatic.com/media/38a4c9_0ce02f332212448882289b1ee7b15b5c~mv2.jpg" target="_blank" rel="noopener noreferrer">Open image</a></div>
+            </div>
+            <figcaption>
+              <h3>Coasters &amp; Catchall Trays</h3>
+              <p>Round coasters and shallow trays ready for custom branding or resin gloss.</p>
+            </figcaption>
+          </figure>
+
+          <!-- Custom Prints (2) -->
+          <figure class="gallery-card" data-cat="prints" onclick="openLightbox(this)">
+            <div class="gallery-plate">
+              <span class="plate-badge">CUSTOM GIFT</span>
+              <img src="https://static.wixstatic.com/media/38a4c9_7b28ab7d614741b1ac902d0c33b6c7f5~mv2.jpg" alt="Detailed 3D-printed decorative owl sculpture" onerror="handleImgError(this)" />
+              <div class="img-fallback">Sculpted Owl Decor Piece<br/><a href="https://static.wixstatic.com/media/38a4c9_7b28ab7d614741b1ac902d0c33b6c7f5~mv2.jpg" target="_blank" rel="noopener noreferrer">Open image</a></div>
+            </div>
+            <figcaption>
+              <h3>Sculpted Owl Decor Piece</h3>
+              <p>High-detail decorative owl figure printed in warm heritage filament tones.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-cat="prints" onclick="openLightbox(this)">
+            <div class="gallery-plate">
+              <span class="plate-badge">WORKSHOP</span>
+              <img src="https://static.wixstatic.com/media/38a4c9_6ef728b23af94dd3acaf4d0b42a7ef6d~mv2.jpg" alt="River Valley Workshop 3D printing production station" onerror="handleImgError(this)" />
+              <div class="img-fallback">In-House 3D Print Bay<br/><a href="https://static.wixstatic.com/media/38a4c9_6ef728b23af94dd3acaf4d0b42a7ef6d~mv2.jpg" target="_blank" rel="noopener noreferrer">Open image</a></div>
+            </div>
+            <figcaption>
+              <h3>In-House 3D Print Bay</h3>
+              <p>Behind the scenes at our Newburgh / Evansville 3D printing workspace.</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="gallery-note">
+          <strong>Brand-Safe Selection:</strong> Third-party sports/college logo hype chains, duplicate angles, workbench clutter, and screen captures were intentionally excluded. All 16 images above load directly from the River Valley Workshop Wix Media Manager.
+        </div>
+      </div>
+    </section>
+
+    <section class="etsy-banner">
+      <div class="container etsy-inner">
+        <div>
+          <span class="section-kicker dark">Ready to Ship</span>
+          <h2>Browse Popular Prints on Etsy</h2>
+          <p>Shop our in-stock cigar-band display boxes, custom desk organizers, and gift-ready 3D prints directly on Etsy.</p>
+        </div>
+        <a href="https://3rivervalleyworkshop.etsy.com" target="_blank" rel="noopener noreferrer" class="btn btn-navy-lg">
+          Visit 3RiverValleyWorkshop on Etsy &rarr;
+        </a>
+      </div>
+    </section>
+
+    <section id="quote" class="section section-cream">
+      <div class="container quote-layout">
+        <div class="quote-intro">
+          <span class="section-kicker">Start a Project</span>
+          <h2>Custom Order Quote Form</h2>
+          <p>
+            Have an STL file, a logo to turn into an NFC stand, or a B2B display idea? Send over the details below and we&rsquo;ll follow up with pricing, filament options, and turnaround time.
+          </p>
+          <div class="contact-card">
+            <div class="contact-row"><span class="c-label">Direct Email</span><a href="mailto:rivervalleywoodandresin@gmail.com">rivervalleywoodandresin@gmail.com</a></div>
+            <div class="contact-row"><span class="c-label">Location</span><span>Newburgh / Evansville, Indiana</span></div>
+            <div class="contact-row"><span class="c-label">Instagram</span><span>@rivervalley.workshop</span></div>
+            <div class="contact-row"><span class="c-label">Facebook</span><span>@rivervalleyworkshop</span></div>
+          </div>
+        </div>
+
+        <form class="quote-form" id="quoteForm" onsubmit="handleQuoteSubmit(event)">
+          <div class="form-row two-col">
+            <label><span>Name *</span><input type="text" id="qName" name="name" required placeholder="Your full name" /></label>
+            <label><span>Email *</span><input type="email" id="qEmail" name="email" required placeholder="you@example.com" /></label>
+          </div>
+          <div class="form-row two-col">
+            <label>
+              <span>Project Type *</span>
+              <select id="qType" name="projectType" required>
+                <option value="">Select a category...</option>
+                <option>Custom 3D Printing</option>
+                <option>NFC / QR Tap Stand or Card</option>
+                <option>B2B Wholesale / Branded Display</option>
+                <option>Custom Gift / Model</option>
+                <option>Cigar-Band Display Box</option>
+                <option>Other / Not Sure Yet</option>
+              </select>
+            </label>
+            <label><span>Target Deadline</span><input type="date" id="qDeadline" name="deadline" /></label>
+          </div>
+          <div class="form-row">
+            <label><span>Dimensions &amp; Quantity *</span><input type="text" id="qDimensions" name="dimensions" required placeholder="e.g., 6 x 4 in, quantity 10" /></label>
+          </div>
+          <div class="form-row">
+            <label><span>Notes / File Description *</span><textarea id="qNotes" name="notes" rows="5" required placeholder="Describe your colors, logo/NFC link, epoxy resin finish preference, or paste a link to your STL/reference file..."></textarea></label>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-brass">Send Quote via Email</button>
+            <button type="button" class="btn btn-outline-navy" onclick="copyQuoteSummary()">Copy Details</button>
+          </div>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-name">River Valley Workshop</div>
+        <p>Custom 3D Printing, Branded Displays &amp; NFC/QR Business Solutions</p>
+        <p class="footer-loc">Newburgh / Evansville, Indiana</p>
+      </div>
+      <div class="footer-links">
+        <h4>Explore</h4>
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#quote">Custom Order Quote</a>
+      </div>
+      <div class="footer-links">
+        <h4>Connect</h4>
+        <a href="https://3rivervalleyworkshop.etsy.com" target="_blank" rel="noopener noreferrer">Etsy Shop</a>
+        <a href="mailto:rivervalleywoodandresin@gmail.com">rivervalleywoodandresin@gmail.com</a>
+        <span>Instagram: @rivervalley.workshop</span>
+        <span>Facebook: @rivervalleyworkshop</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">&copy; 2026 River Valley Workshop. All rights reserved. Preview Draft.</div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()" role="dialog" aria-modal="true" aria-label="Image preview">
+    <div class="lightbox-inner" onclick="event.stopPropagation()">
+      <button type="button" class="lightbox-close" aria-label="Close preview" onclick="closeLightbox()">&times;</button>
+      <div class="lightbox-img-wrap">
+        <img id="lightboxImg" alt="Selected project preview" />
+      </div>
+      <div class="lightbox-caption">
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function handleImgError(img) {
+      img.style.display = 'none';
+      var next = img.nextElementSibling;
+      if (next && next.classList.contains('img-fallback')) {
+        next.style.display = 'block';
+      }
+    }
+    function toggleNav() {
+      var nav = document.getElementById('siteNav');
+      var btn = document.querySelector('.nav-toggle');
+      var open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    function filterGallery(cat, btn) {
+      var buttons = document.querySelectorAll('.filter-btn');
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].classList.remove('active');
+      }
+      btn.classList.add('active');
+      var cards = document.querySelectorAll('.gallery-card');
+      for (var j = 0; j < cards.length; j++) {
+        if (cat === 'all' || cards[j].getAttribute('data-cat') === cat) {
+          cards[j].classList.remove('hidden');
+        } else {
+          cards[j].classList.add('hidden');
+        }
+      }
+    }
+    function openLightbox(card) {
+      var img = card.querySelector('img');
+      if (!img || !img.src) return;
+      document.getElementById('lightboxImg').src = img.src;
+      document.getElementById('lightboxImg').alt = img.alt || 'Project preview';
+      document.getElementById('lightboxTitle').textContent = card.querySelector('h3').textContent;
+      document.getElementById('lightboxDesc').textContent = card.querySelector('p').textContent;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeLightbox();
+    });
+    function buildQuoteText() {
+      var name = document.getElementById('qName').value.trim();
+      var email = document.getElementById('qEmail').value.trim();
+      var type = document.getElementById('qType').value.trim();
+      var dims = document.getElementById('qDimensions').value.trim();
+      var deadline = document.getElementById('qDeadline').value.trim() || 'Flexible';
+      var notes = document.getElementById('qNotes').value.trim();
+      return [
+        'Custom Order Quote Request - River Valley Workshop',
+        'Name: ' + name,
+        'Email: ' + email,
+        'Project Type: ' + type,
+        'Dimensions & Quantity: ' + dims,
+        'Target Deadline: ' + deadline,
+        '',
+        'Notes / File Description:',
+        notes
+      ].join('\n');
+    }
+    function handleQuoteSubmit(e) {
+      e.preventDefault();
+      var type = document.getElementById('qType').value.trim() || 'Custom Project';
+      var body = buildQuoteText();
+      var mailto = 'mailto:rivervalleywoodandresin@gmail.com?subject=' +
+        encodeURIComponent('Custom Quote Request: ' + type) +
+        '&body=' + encodeURIComponent(body);
+      document.getElementById('formStatus').textContent =
+        'Opening your email app with your quote details pre-filled. You can also click "Copy Details" to paste it anywhere.';
+      window.location.href = mailto;
+    }
+    function copyQuoteSummary() {
+      var text = buildQuoteText();
+      var status = document.getElementById('formStatus');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() {
+          status.textContent = 'Quote summary copied! Paste it into an email to rivervalleywoodandresin@gmail.com.';
+        }).catch(function() {
+          status.textContent = 'Could not access clipboard automatically - please copy the text from the form fields.';
+        });
+      } else {
+        status.textContent = 'Please select and copy your details, or click "Send Quote via Email."';
+      }
+    }
+  </script>
+</body>
+</html>
